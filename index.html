@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黑洞AI艺人与品牌推广智能数据库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f5f7 0%, #ffffff 100%);
+            color: #1d1d1f;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 导航栏 */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #000000 0%, #6b46c1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav-menu a {
+            color: #6e6e73;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            color: #1d1d1f;
+        }
+        
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 100px auto 40px;
+            padding: 0 24px;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, #1d1d1f 0%, #6b46c1 50%, #1d1d1f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 8s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero p {
+            font-size: 21px;
+            color: #6e6e73;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: #6b46c1;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(107, 70, 193, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(107, 70, 193, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(107, 70, 193, 0); }
+        }
+        
+        /* 案例卡片 */
+        .case-highlight {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .case-title h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .case-subtitle {
+            color: #6e6e73;
+        }
+        
+        .case-stats {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #6b46c1;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #6e6e73;
+        }
+        
+        /* 数据网格 */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .data-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .data-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #6b46c1, #9333ea);
+        }
+        
+        .data-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .data-card h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #1d1d1f;
+        }
+        
+        .data-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #6b46c1;
+            margin-bottom: 8px;
+        }
+        
+        .data-change {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .data-change.positive {
+            background: #d4f4dd;
+            color: #00c853;
+        }
+        
+        .data-change.negative {
+            background: #ffd4d4;
+            color: #d32f2f;
+        }
+        
+        /* AI工具包 */
+        .tools-section {
+            margin-top: 60px;
+        }
+        
+        .tools-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .tools-header h2 {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .tool-card:hover {
+            border-color: #6b46c1;
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(107, 70, 193, 0.15);
+        }
+        
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #6b46c1, #9333ea);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .tool-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        
+        .tool-card p {
+            color: #6e6e73;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .tool-button {
+            background: #f5f5f7;
+            color: #1d1d1f;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tool-button:hover {
+            background: #6b46c1;
+            color: white;
+        }
+        
+        /* 实时监控面板 */
+        .monitor-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-top: 40px;
+        }
+        
+        .monitor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        
+        .monitor-header h2 {
+            font-size: 28px;
+        }
+        
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #00c853;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #00c853;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .monitor-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+        
+        .metric-item {
+            padding: 20px;
+            background: #f5f5f7;
+            border-radius: 12px;
+        }
+        
+        .metric-label {
+            font-size: 12px;
+            color: #6e6e73;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1d1d1f;
+        }
+        
+        .metric-trend {
+            font-size: 12px;
+            color: #00c853;
+            margin-top: 4px;
+        }
+        
+        /* 图表容器 */
+        .chart-container {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        
+        .chart-header {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(135deg, #f5f5f7 0%, #e8e8ea 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            height: 200px;
+            padding: 0 20px;
+        }
+        
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(180deg, #6b46c1, #9333ea);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            animation: grow 1s ease-out;
+        }
+        
+        @keyframes grow {
+            from { height: 0; }
+        }
+        
+        /* 底部 */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #6e6e73;
+            font-size: 14px;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .case-stats {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        
+        /* 浮动动画 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🌑 黑洞AI</div>
+            <div class="nav-menu">
+                <a href="#dashboard">数据仪表盘</a>
+                <a href="#tools">AI工具包</a>
+                <a href="#case">成功案例</a>
+                <a href="#monitor">实时监控</a>
+                <a href="#contact">联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 英雄区域 -->
+        <section class="hero">
+            <div class="hero-badge floating">🚀 革命性AI营销解决方案</div>
+            <h1>黑洞AI艺人与品牌推广<br>智能数据库</h1>
+            <p>融合AI技术与大数据分析，打造艺人品牌推广新生态<br>以王太利 × 红星二锅头《战斗》MV为核心案例</p>
+        </section>
+
+        <!-- 案例展示 -->
+        <section class="case-highlight" id="case">
+            <div class="case-header">
+                <div class="case-title">
+                    <h2>王太利 × 红星二锅头</h2>
+                    <p class="case-subtitle">《战斗》MV营销案例分析</p>
+                </div>
+                <div class="case-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">2000万+</span>
+                        <span class="stat-label">全网播放量</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">85%</span>
+                        <span class="stat-label">品牌提及率</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">320万</span>
+                        <span class="stat-label">互动数据</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据仪表盘 -->
+        <section id="dashboard">
+            <div class="data-grid">
+                <div class="data-card">
+                    <h3>📊 传播效率指数</h3>
+                    <div class="data-value">9.2/10</div>
+                    <span class="data-change positive">↑ 23.5%</span>
+                    <p style="margin-top: 12px; font-size: 14px; color: #6e6e73;">
+                        内容创意与品牌融合度极高
+                    </p>
+                </div>
+                
+                <div class="data-card">
+                    <h3>🎯 目标受众覆盖</h3>
+                    <div class="data-value">4.7M</div>
+                    <span class="data-change positive">↑ 156%</span>
+                    <p style="margin-top: 12px; font-size: 14px; color: #6e6e73;">
+                        精准触达核心消费群体
+                    </p>
+                </div>
+                
+                <div class="data-card">
+                    <h3>💰 ROI转化率</h3>
+                    <div class="data-value">427%</div>
+                    <span class="data-change positive">↑ 89%</span>
+                    <p style="margin-top: 12px; font-size: 14px; color: #6e6e73;">
+                        投资回报率超预期
+                    </p>
+                </div>
+                
+                <div class="data-card">
+                    <h3>🔥 社交热度指数</h3>
+                    <div class="data-value">热搜#3</div>
+                    <span class="data-change positive">新增</span>
+                    <p style="margin-top: 12px; font-size: 14px; color: #6e6e73;">
+                        多平台热搜霸榜
+                    </p>
+                </div>
+                
+                <div class="data-card">
+                    <h3>👥 用户参与度</h3>
+                    <div class="data-value">67.8%</div>
+                    <span class="data-change positive">↑ 34%</span>
+                    <p style="margin-top: 12px; font-size: 14px; color: #6e6e73;">
+                        UGC内容爆发式增长
+                    </p>
+                </div>
+                
+                <div class="data-card">
+                    <h3>🎵 音乐传播力</h3>
+                    <div class="data-value">12.3M</div>
+                    <span class="data-change positive">↑ 267%</span>
+                    <p style="margin-top: 12px; font-size: 14px; color: #6e6e73;">
+                        短视频BGM使用量激增
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI工具包 -->
+        <section class="tools-section" id="tools">
+            <div class="tools-header">
+                <h2>智能营销工具包</h2>
+                <p style="color: #6e6e73;">AI驱动的全链路营销解决方案</p>
+            </div>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">🤖</div>
+                    <h3>AI内容生成器</h3>
+                    <p>基于深度学习的创意内容自动生成，包括文案、视频脚本、营销话术等，适配不同平台特性</p>
+                    <button class="tool-button" onclick="alert('AI内容生成器已启动！正在分析品牌调性...')">立即使用</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">📈</div>
+                    <h3>趋势预测引擎</h3>
+                    <p>实时分析社交媒体数据流，预测热点趋势，帮助品牌抢占流量先机，精准把握营销时机</p>
+                    <button class="tool-button" onclick="alert('正在分析未来7天热点趋势...')">开始预测</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">🎭</div>
+                    <h3>艺人匹配系统</h3>
+                    <p>通过AI算法分析品牌调性与艺人特质，智能推荐最佳合作对象，提升品牌契合度</p>
+                    <button class="tool-button" onclick="alert('正在为您匹配最适合的艺人...')">智能匹配</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">🎬</div>
+                    <h3>视频优化分析</h3>
+                    <p>深度分析视频内容的传播要素，提供剪辑建议、节奏优化、爆点预测等专业指导</p>
+                    <button class="tool-button" onclick="alert('请上传视频进行AI分析...')">上传分析</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">💬</div>
+                    <h3>舆情监控中心</h3>
+                    <p>24小时实时监控全网舆情动态，情感分析、危机预警、口碑管理一站式解决</p>
+                    <button class="tool-button" onclick="alert('舆情监控系统已开启...')">实时监控</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">🎯</div>
+                    <h3>精准投放优化</h3>
+                    <p>基于用户画像和行为数据，自动优化广告投放策略，提升ROI转化效率</p>
+                    <button class="tool-button" onclick="alert('正在优化您的投放策略...')">优化投放</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 实时监控面板 -->
+        <section class="monitor-panel" id="monitor">
+            <div class="monitor-header">
+                <h2>实时数据监控</h2>
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>实时更新中</span>
+                </div>
+            </div>
+            
+            <div class="monitor-metrics">
+                <div class="metric-item">
+                    <div class="metric-label">当前在线观看</div>
+                    <div class="metric-value">23,456</div>
+                    <div class="metric-trend">↑ 12% vs 昨日</div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-label">社交提及量</div>
+                    <div class="metric-value">8,923</div>
+                    <div class="metric-trend">↑ 45% vs 上周</div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-label">情感正向率</div>
+                    <div class="metric-value">92.3%</div>
+                    <div class="metric-trend">↑ 5.2% vs 平均</div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-label">转化成交额</div>
+                    <div class="metric-value">¥2.37M</div>
+                    <div class="metric-trend">↑ 128% vs 预期</div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-label">品牌声量</div>
+                    <div class="metric-value">156K</div>
+                    <div class="metric-trend">↑ 89% vs 基准</div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-label">KOL参与数</div>
+                    <div class="metric-value">342</div>
+                    <div class="metric-trend">↑ 67% vs 目标</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 趋势图表 -->
+        <div class="chart-container">
+            <div class="chart-header">📊 《战斗》MV传播趋势分析（7日数据）</div>
+            <div class="chart-placeholder">
+                <div class="chart-bars">
+                    <div class="chart-bar" style="height: 40%;"></div>
+                    <div class="chart-bar" style="height: 65%;"></div>
+                    <div class="chart-bar" style="height: 80%;"></div>
+                    <div class="chart-bar" style="height: 90%;"></div>
+                    <div class="chart-bar" style="height: 85%;"></div>
+                    <div class="chart-bar" style="height: 95%;"></div>
+                    <div class="chart-bar" style="height: 100%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 成功因素分析 -->
+        <section style="margin-top: 60px;">
+            <div class="case-highlight">
+                <h2 style="font-size: 28px; margin-bottom: 24px;">🎯 成功要素解析</h2>
+                <div class="data-grid">
+                    <div style="background: linear-gradient(135deg, #f5f5f7, white); padding: 24px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 12px;">创意融合</h4>
+                        <p style="color: #6e6e73; font-size: 14px;">王太利独特的音乐风格与红星二锅头品牌精神完美契合，"战斗"主题呼应品牌硬核形象</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #f5f5f7, white); padding: 24px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 12px;">精准定位</h4>
+                        <p style="color: #6e6e73; font-size: 14px;">目标受众画像清晰，内容调性匹配度高，实现品牌年轻化转型的同时保留经典元素</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #f5f5f7, white); padding: 24px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 12px;">全域传播</h4>
+                        <p style="color: #6e6e73; font-size: 14px;">多平台联动发布，KOL矩阵式推广，UGC二次创作引爆，形成病毒式传播效应</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2024 黑洞AI智能营销平台 | 革新品牌推广新纪元</p>
+    </footer>
+
+    <script>
+        // 数字动画效果
+        function animateNumbers() {
+            const numbers = document.querySelectorAll('.data-value');
+            numbers.forEach(num => {
+                const text = num.innerText;
+                if (text.includes('M') || text.includes('%') || text.includes('/')) return;
+                
+                const value = parseInt(text.replace(/[^0-9]/g, ''));
+                let current = 0;
+                const increment = value / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= value) {
+                        current = value;
+                        clearInterval(timer);
+                    }
+                    num.innerText = Math.floor(current).toLocaleString();
+                }, 20);
+            });
+        }
+
+        // 页面加载完成后执行动画
+        window.addEventListener('load', () => {
+            setTimeout(animateNumbers, 500);
+        });
+
+        // 滚动触发动画
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 应用观察器到所有卡片
+        document.querySelectorAll('.data-card, .tool-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(card);
+        });
+
+        // 实时数据更新模拟
+        setInterval(() => {
+            const onlineViewing = document.querySelector('.metric-value');
+            if (onlineViewing && onlineViewing.innerText.includes(',')) {
+                const current = parseInt(onlineViewing.innerText.replace(/,/g, ''));
+                const change = Math.floor(Math.random() * 200) - 100;
+                onlineViewing.innerText = (current + change).toLocaleString();
+            }
+        }, 3000);
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
